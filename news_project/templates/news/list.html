@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Yangiliklar</title>
+    </head>
+    <body>
+        <h1>
+            Yangiliklar ro'yhati
+        </h1>
+    {% for n in news %}
+    <h2>
+        <a href="{% url 'news_detail' n.pk %}">
+            {{n.title}}
+        </a>
+    </h2>
+    <p>{{n.created_at}}</p>
+    <small>Kategoriya: {{n.category.name}}</small>
+    <hr>
+    {% endfor    %}
+    </body>
+</html>
